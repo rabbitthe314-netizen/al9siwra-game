@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>khtari al9siwra jawab s7i7</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: linear-gradient(120deg, #1e1b2e, #2d1b4e, #1b2e3e, #3e1b2e, #1e1b2e);
+    background-size: 400% 400%;
+    animation: bgMove 12s ease infinite;
+    color: #f4f1ff;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  @keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .bubble {
+    position: fixed;
+    bottom: -60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), rgba(255,255,255,0.05));
+    pointer-events: none;
+    z-index: 0;
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translateY(-50vh) translateX(20px); }
+    100% { transform: translateY(-115vh) translateX(-20px); opacity: 0; }
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    background: #2a2640;
+    border-radius: 22px;
+    padding: 24px 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    z-index: 1;
+    animation: cardIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes cardIn {
+    0% { transform: scale(0.6) rotate(-6deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: #cfc8f0;
+    margin-bottom: 10px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.08);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  h1 {
+    font-size: 1.22rem;
+    margin: 0 0 8px;
+    background: linear-gradient(90deg, #ff8fa3, #ffd166, #7bd389, #8ecdfd, #ff8fa3);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rainbow 4s linear infinite;
+  }
+  @keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  #question {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    min-height: 54px;
+    margin: 10px 0 16px;
+  }
+  .caret::after {
+    content: "|";
+    margin-left: 2px;
+    animation: blink 0.8s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .stack { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .row2 {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    min-height: 92px;
+    position: relative;
+  }
+  .row2.swapped { flex-direction: row-reverse; }
+  .row2 button { flex: 1; min-width: 0; }
+
+  button {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #1e1b2e;
+    touch-action: manipulation;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease, box-shadow 0.25s ease, translate 0.2s ease, scale 0.2s ease;
+    transform-origin: center;
+    overflow-wrap: anywhere;
+    position: relative;
+    overflow: hidden;
+  }
+  button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%);
+    transform: translateX(-100%);
+  }
+  button:hover::after { animation: sheen 0.7s ease; }
+  @keyframes sheen { to { transform: translateX(100%); } }
+
+  button:active { filter: brightness(0.95); }
+  #btnAh, #btnStart, #btnRestart { background: #7bd389; }
+  #btnLa { background: #ff8fa3; }
+
+  #btnSurrender {
+    margin-top: 10px;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    background: rgba(255, 209, 102, 0.18);
+    color: #ffd166;
+    border: 1px dashed rgba(255, 209, 102, 0.55);
+  }
+
+  #btnStart { animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  #note {
+    min-height: 28px;
+    margin-top: 14px;
+    font-size: 0.98rem;
+    color: #ffe08a;
+    font-weight: 500;
+  }
+  .hidden { display: none !important; }
+
+  .video-wrap {
+    margin: 12px 0 14px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #141122;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: cardIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .video-wrap iframe { width: 100%; height: 100%; border: 0; }
+  .video-link {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: #ffd166;
+    text-decoration: none;
+  }
+  .video-link:hover { text-decoration: underline; }
+
+  .shake { animation: shake 0.4s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+  .card-shake { animation: cardShake 0.5s ease; }
+  @keyframes cardShake {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    15% { transform: translate(-6px, 3px) rotate(-1.5deg); }
+    30% { transform: translate(6px, -3px) rotate(1.5deg); }
+    45% { transform: translate(-5px, 2px) rotate(-1deg); }
+    60% { transform: translate(5px, -2px) rotate(1deg); }
+    80% { transform: translate(-2px, 1px) rotate(0); }
+  }
+
+  .pop { animation: pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes pop {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.18); box-shadow: 0 0 20px rgba(123, 211, 137, 0.8); }
+    100% { filter: brightness(1); }
+  }
+  .hint-glow {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28), 0 0 22px rgba(123, 211, 137, 0.65);
+    animation: glowPulse 1s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(255,255,255,0.28), 0 0 14px rgba(123,211,137,0.5); }
+    50% { box-shadow: 0 0 0 5px rgba(255,255,255,0.4), 0 0 30px rgba(123,211,137,0.9); }
+  }
+  .wobble { animation: wobble 0.45s ease; }
+  @keyframes wobble {
+    0%, 100% { rotate: 0deg; }
+    25% { rotate: -12deg; }
+    50% { rotate: 12deg; }
+    75% { rotate: -7deg; }
+  }
+
+  .emoji-pop {
+    position: fixed;
+    font-size: 1.9rem;
+    pointer-events: none;
+    user-select: none;
+    z-index: 999;
+    animation: floatUp 1.1s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(0.8) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(-110px) scale(1.45) rotate(20deg); }
+  }
+
+  .confetti {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 14px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 998;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0.8; }
+  }
+  .burst {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 998;
+    animation: burstOut 0.8s ease-out forwards;
+  }
+  @keyframes burstOut {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="hud">
+    <span class="pill" id="stepBadge">البداية</span>
+    <span class="pill" id="failsBadge">أخطاء: 0</span>
+  </div>
+
+  <h1>khtari ljawab s7i7(li bghit ana)</h1>
+
+  <div id="question" aria-live="polite"></div>
+
+  <div id="startWrap" class="stack">
+    <button id="btnStart" type="button">bdaaaaaaaaaaaaaaaay</button>
+  </div>
+
+  <div id="ask" class="row2 hidden">
+    <button id="btnLa" type="button">La</button>
+    <button id="btnAh" type="button">Ah</button>
+  </div>
+
+  <button id="btnSurrender" class="hidden" type="button">صافي تسلّمت، دوّزني 🏳️</button>
+
+  <div id="videoWrap" class="hidden">
+    <div class="video-wrap">
+      <iframe
+        id="kissVideo"
+        src=""
+        title="chat qui fait un bisou"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <a class="video-link" href="https://www.youtube.com/watch?v=mWs-disbmYc" target="_blank" rel="noopener">
+      فتح الفيديو فـ YouTube ↗
+    </a>
+  </div>
+
+  <div id="restartWrap" class="stack hidden">
+    <button id="btnRestart" type="button">3awd mn lewwel</button>
+  </div>
+
+  <div id="note" aria-live="polite"></div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const KISS_EMBED_URL = "https://www.youtube.com/embed/mWs-disbmYc?autoplay=1&rel=0";
+  const COLORS = ["#ff8fa3", "#ffd166", "#7bd389", "#8ecdfd", "#c39bff", "#ffffff"];
+
+  let wrongCount = 0;
+  let dodgeCount = 0;
+  let audioCtx = null;
+  let currentExpected = null;
+  let currentKey = null;
+  let currentNext = null;
+  let locked = false;
+  let typeTimer = null;
+
+  const questions = {
+    q1: {
+      label: "سؤال 1/4 • مراوغة",
+      text: "Wach nti dri?",
+      expected: "la",
+      dodgeMode: "horizontal",
+      notes: [
+        "هرب لليسار! ما غاديش يشدك 😂",
+        "شوف مزيان، الجواب باين بلا تعقيد 😜",
+        "خفيف ظريف، ورك على La وكمّل ✨"
+      ]
+    },
+    q2: {
+      label: "سؤال 2/4 • انكماش",
+      text: "Wach 9l9tk?",
+      expected: "la",
+      dodgeMode: "shrink-vertical",
+      notes: [
+        "بدّا كيتصغّر حيت حشمان 🤣",
+        "القلب صافي، غي دوّزها بلا دراما 😇",
+        "قرب يختفي... ورك على اللي حداها 🙄"
+      ]
+    },
+    q3: {
+      label: "سؤال 3/4 • تبديل أماكن",
+      text: "Wach mzl khalyah fl frigo?",
+      expected: "la",
+      dodgeMode: "swap",
+      notes: [
+        "بدّلنا البلايص! واش صدناك؟ 🧊",
+        "فريغو NASA هذا ماشي ديال الدار 😂",
+        "ركّز شوية، La هي الحل 😏"
+      ]
+    },
+    q4: {
+      label: "سؤال 4/4 • النهاية",
+      text: "sf l3z ,sm7tili yak?",
+      expected: "ah",
+      dodgeMode: "chaos",
+      notes: [
+        "ما تكونش قاصحة، العز كاين 😂",
+        "كبّرنا Ah باش تشوفها مزيان 🤡",
+        "إلا عييتي راك عارف شنو كاين لتحت 😭"
+      ]
+    }
+  };
+
+  const funnyEmojis = ["😂", "🤣", "😭", "🙄", "🤡", "😏", "🥳", "🤪"];
+
+  function makeBubbles(count = 16) {
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement("div");
+      b.className = "bubble";
+      const size = 14 + Math.random() * 50;
+      b.style.width = size + "px";
+      b.style.height = size + "px";
+      b.style.left = (Math.random() * 100) + "vw";
+      b.style.animationDuration = (6 + Math.random() * 8) + "s";
+      b.style.animationDelay = (-Math.random() * 10) + "s";
+      document.body.appendChild(b);
+    }
+  }
+
+  function playTone(type) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      audioCtx = audioCtx || new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const t = audioCtx.currentTime;
+
+      if (type === "wrong") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(240, t);
+        osc.frequency.exponentialRampToValueAtTime(110, t + 0.22);
+        gain.gain.setValueAtTime(0.08, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        osc.start(); osc.stop(t + 0.24);
+      } else if (type === "win") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, t);
+        osc.frequency.exponentialRampToValueAtTime(1040, t + 0.3);
+        gain.gain.setValueAtTime(0.09, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+        osc.start(); osc.stop(t + 0.35);
+      } else {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, t);
+        osc.frequency.exponentialRampToValueAtTime(780, t + 0.14);
+        gain.gain.setValueAtTime(0.08, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        osc.start(); osc.stop(t + 0.16);
+      }
+    } catch (_) {}
+  }
+
+  function show(el, visible) { el.classList.toggle("hidden", !visible); }
+
+  function animate(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function spawnEmojis() {
+    for (let i = 0; i < 4; i++) {
+      const span = document.createElement("span");
+      span.className = "emoji-pop";
+      span.textContent = funnyEmojis[Math.floor(Math.random() * funnyEmojis.length)];
+      span.style.left = (15 + Math.random() * 70) + "vw";
+      span.style.top = (40 + Math.random() * 25) + "vh";
+      document.body.appendChild(span);
+      setTimeout(() => span.remove(), 1100);
+    }
+  }
+
+  function burstAt(el, count = 18) {
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("div");
+      p.className = "burst";
+      const angle = (Math.PI * 2 * i) / count;
+      const dist = 60 + Math.random() * 70;
+      p.style.left = cx + "px";
+      p.style.top = cy + "px";
+      p.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+      p.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+      p.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 850);
+    }
+  }
+
+  function confettiRain(count = 70, duration = 3) {
+    for (let i = 0; i < count; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+      c.style.animationDuration = (duration * (0.6 + Math.random() * 0.8)) + "s";
+      c.style.animationDelay = (Math.random() * 0.8) + "s";
+      c.style.width = (6 + Math.random() * 8) + "px";
+      c.style.height = (10 + Math.random() * 10) + "px";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), (duration + 1.5) * 1000);
+    }
+  }
+
+  function typeQuestion(text) {
+    const q = $("question");
+    clearInterval(typeTimer);
+    q.textContent = "";
+    q.classList.add("caret");
+    let i = 0;
+    typeTimer = setInterval(() => {
+      q.textContent = text.slice(0, ++i);
+      if (i >= text.length) {
+        clearInterval(typeTimer);
+        q.classList.remove("caret");
+      }
+    }, 34);
+    animate(q, "shake");
+  }
+
+  function updateHud(label) {
+    $("stepBadge").textContent = label;
+    $("failsBadge").textContent = `أخطاء: ${wrongCount}`;
+  }
+
+  function resetButtonSizes() {
+    wrongCount = 0;
+    dodgeCount = 0;
+    $("ask").classList.remove("swapped");
+    show($("btnSurrender"), false);
+    ["btnLa", "btnAh"].forEach((id) => {
+      const btn = $(id);
+      btn.style.transform = "scale(1)";
+      btn.style.opacity = "1";
+      btn.style.translate = "0px 0px";
+      btn.style.scale = "1";
+      btn.classList.remove("hint-glow");
+    });
+  }
+
+  function dodgeByMode(btn, mode) {
+    dodgeCount++;
+    const dir = dodgeCount % 2 === 0 ? 1 : -1;
+    let x = 0, y = 0;
+
+    if (mode === "horizontal") {
+      x = dir * 48;
+    } else if (mode === "shrink-vertical") {
+      y = dir * 22;
+    } else if (mode === "swap") {
+      $("ask").classList.toggle("swapped");
+    } else {
+      x = dir * 36;
+      y = (Math.random() > 0.5 ? 1 : -1) * 18;
+    }
+
+    const newScale = Math.max(0.55, 1 - dodgeCount * 0.1);
+    btn.style.translate = `${x}px ${y}px`;
+    btn.style.scale = String(newScale);
+    animate(btn, "wobble");
+    burstAt(btn, 8);
+    playTone("wrong");
+  }
+
+  function applyWrongScale(expected) {
+    const rightBtn = expected === "la" ? $("btnLa") : $("btnAh");
+    const wrongBtn = expected === "la" ? $("btnAh") : $("btnLa");
+
+    const rightScale = Math.min(1 + wrongCount * 0.14, 1.65);
+    const wrongScale = Math.max(1 - wrongCount * 0.14, 0.45);
+
+    rightBtn.style.transform = `scale(${rightScale})`;
+    wrongBtn.style.transform = `scale(${wrongScale})`;
+    wrongBtn.style.opacity = String(Math.max(1 - wrongCount * 0.15, 0.35));
+
+    rightBtn.classList.add("hint-glow");
+    animate(rightBtn, "pop");
+    animate(wrongBtn, "wobble");
+    spawnEmojis();
+    animate($("card"), "card-shake");
+    playTone("wrong");
+
+    if (wrongCount >= 4) show($("btnSurrender"), true);
+  }
+
+  function maybeDodge(btn) {
+    if (!currentExpected || !currentKey || locked) return;
+    const wrongId = currentExpected === "la" ? "btnAh" : "btnLa";
+    if (btn.id === wrongId) {
+      dodgeByMode(btn, questions[currentKey].dodgeMode);
+    }
+  }
+
+  ["btnLa", "btnAh"].forEach((id) => {
+    const btn = $(id);
+    btn.addEventListener("pointerenter", () => maybeDodge(btn));
+    btn.addEventListener("pointerdown", (e) => {
+      if (!currentExpected || !currentKey || locked) return;
+      const wrongId = currentExpected === "la" ? "btnAh" : "btnLa";
+      if (btn.id === wrongId && dodgeCount < 3) {
+        e.preventDefault();
+        maybeDodge(btn);
+      }
+    });
+  });
+
+  function hideAll() {
+    show($("ask"), false);
+    show($("startWrap"), false);
+    show($("restartWrap"), false);
+    show($("videoWrap"), false);
+    $("kissVideo").src = "";
+    $("note").textContent = "";
+    currentExpected = null;
+    currentKey = null;
+    currentNext = null;
+    locked = false;
+    resetButtonSizes();
+  }
+
+  function intro() {
+    hideAll();
+    updateHud("البداية");
+    typeQuestion("dkhli a ayaaa?");
+    show($("startWrap"), true);
+  }
+
+  function askQuestion(key, next) {
+    const q = questions[key];
+    hideAll();
+    currentKey = key;
+    currentExpected = q.expected;
+    currentNext = next;
+    updateHud(q.label);
+    typeQuestion(q.text);
+    show($("ask"), true);
+
+    function handlePick(choice, btn) {
+      if (locked) return;
+      if (choice === q.expected) {
+        locked = true;
+        playTone("ok");
+        burstAt(btn, 24);
+        setTimeout(() => next(), 140);
+      } else {
+        const msg = q.notes[wrongCount % q.notes.length];
+        wrongCount++;
+        $("failsBadge").textContent = `أخطاء: ${wrongCount}`;
+        $("note").textContent = msg;
+        animate($("note"), "shake");
+        dodgeByMode(btn, q.dodgeMode);
+        applyWrongScale(q.expected);
+      }
+    }
+
+    $("btnLa").onclick = (e) => handlePick("la", e.currentTarget);
+    $("btnAh").onclick = (e) => handlePick("ah", e.currentTarget);
+  }
+
+  $("btnSurrender").onclick = () => {
+    if (locked || !currentNext) return;
+    locked = true;
+    playTone("ok");
+    $("note").textContent = "مقبول الاستسلام 🏳️ ندوزو للي جاي";
+    setTimeout(() => currentNext(), 220);
+  };
+
+  function finish() {
+    hideAll();
+    updateHud("تمّت ✓");
+    playTone("win");
+    typeQuestion("Shokran! 7it sm7tili al9siwra wakha matstahlich 💛");
+    confettiRain(90, 3.5);
+    $("kissVideo").src = KISS_EMBED_URL;
+    show($("videoWrap"), true);
+    show($("restartWrap"), true);
+  }
+
+  $("btnStart").onclick = (e) => {
+    playTone("ok");
+    burstAt(e.currentTarget, 22);
+    askQuestion("q1", () =>
+      askQuestion("q2", () =>
+        askQuestion("q3", () =>
+          askQuestion("q4", finish)
+        )
+      )
+    );
+  };
+  $("btnRestart").onclick = intro;
+
+  makeBubbles();
+  intro();
+</script>
+</body>
+</html>
